@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>六號叔叔｜期末我陪你跑・翰林 6 上社會 戰友專屬總控台</title>
+  <style>
+    :root {
+      --bg: #FDFBF7;
+      --dot: #E6DFD3;
+      --card: #FFFFFF;
+      --text: #2C2A35;
+      --muted: #5F5B6B;
+      --border: #E5DFF0;
+      --primary: #2B6CB0;
+      --primary-soft: #EDF5FD;
+      --gold: #F5C451;
+      --gold-soft: #FFF8E1;
+      --warm: #D97706;
+      --warm-soft: #FEF3C7;
+      --green: #15803D;
+      --green-soft: #DCFCE7;
+      --red-soft: #FEE2E2;
+      --red: #B91C1C;
+      --shadow: 0 6px 20px rgba(44, 42, 53, 0.06);
+      --radius: 18px;
+      --font-scale: 1;
+    }
+    body.font-lg { --font-scale: 1.12; }
+    body.font-xl { --font-scale: 1.24; }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top sticky bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--border);
+      padding: 10px 16px;
+    }
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text);
+    }
+    .version-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold);
+      color: #784F00;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+    }
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .font-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .font-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    /* Hero card */
+    .hero {
+      position: relative;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 24px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+    .tape {
+      position: absolute;
+      top: -12px;
+      left: 28px;
+      width: 96px;
+      height: 22px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #F7DF9C,
+        #F7DF9C 8px,
+        #FCEEC5 8px,
+        #FCEEC5 16px
+      );
+      opacity: 0.92;
+      border-radius: 3px;
+      transform: rotate(-2deg);
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.65rem;
+      line-height: 1.35;
+      color: var(--text);
+    }
+    .hero p {
+      margin: 0 0 14px;
+      color: var(--muted);
+    }
+    .bookmark-tip {
+      background: var(--gold-soft);
+      border-left: 4px solid var(--gold);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      color: #6B4400;
+      font-weight: 600;
+    }
+
+    /* Section headings */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 30px 0 14px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Grid cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .card.highlight {
+      border: 2px solid var(--primary);
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--primary-soft) 100%);
+    }
+    .card.coming-soon {
+      border: 2px dashed #D97706;
+      background: #FFFDF7;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .badge-new { background: var(--red-soft); color: var(--red); }
+    .badge-ver { background: var(--primary-soft); color: var(--primary); }
+    .badge-free { background: var(--green-soft); color: var(--green); }
+    .badge-wait { background: var(--warm-soft); color: #92400E; }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      line-height: 1.4;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .bullet-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .bullet-list li { margin-bottom: 4px; }
+
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.98rem;
+      padding: 12px 16px;
+      border-radius: 12px;
+      text-align: center;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+    .btn-secondary:hover { background: var(--primary-soft); }
+    .btn-warm {
+      background: #D97706;
+      color: #FFFFFF;
+    }
+    .btn-warm:hover { opacity: 0.92; }
+
+    /* Wayground code box */
+    .code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #F6F4FA;
+      border: 1.5px dashed var(--primary);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+    .code-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+    }
+    .copy-btn {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--primary-soft); }
+
+    /* Roadmap timeline */
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+    .step-box {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-top: 5px solid var(--primary);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .step-box.step-2 { border-top-color: #D97706; }
+    .step-box.step-3 { border-top-color: #15803D; }
+    .step-tag {
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .step-box.step-2 .step-tag { color: #B45309; }
+    .step-box.step-3 .step-tag { color: #15803D; }
+    .step-box h4 { margin: 0 0 8px; font-size: 1.06rem; }
+    .step-box p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+
+    /* Tips panel */
+    .tips {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+    .tips ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .tips li {
+      margin-bottom: 10px;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .tips li:last-child { margin-bottom: 0; }
+
+    footer {
+      margin-top: 36px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding-top: 20px;
+      border-top: 1.5px dashed var(--border);
+    }
+    footer a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    @media print {
+      body { background: #fff !important; font-size: 13px !important; }
+      .topbar { position: static; border-bottom: 1px solid #ccc; }
+      .font-controls, .copy-btn { display: none !important; }
+      .card, .hero, .step-box, .tips { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span>六號叔叔｜期末我陪你跑</span>
+        <span class="version-pill">📌 專屬版本：翰林 6 上社會</span>
+      </div>
+      <div class="font-controls" aria-label="字體大小切換">
+        <span style="font-size:0.82rem;color:var(--muted);font-weight:700;">字體：</span>
+        <button class="font-btn active" onclick="setFont('', this)">標準</button>
+        <button class="font-btn" onclick="setFont('font-lg', this)">大</button>
+        <button class="font-btn" onclick="setFont('font-xl', this)">特大</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="tape"></div>
+      <div class="hero-eyebrow">115 上學期期末考・付費戰友全裝備總控台</div>
+      <h1>戰友你好！翰林 6 上社會 全部複習工具都在這一頁 👋</h1>
+      <p>
+        不用再到處翻歷史私訊找連結了！叔叔把【翰林 6 上社會】專屬的陪跑網頁、不公開總複習影片、Wayground 刷題、家長快篩、攻略基地與雲端考卷全部集中在這頁，點按鈕就能直接開始。
+      </p>
+      <div class="bookmark-tip">
+        ⭐ 建議立刻把這一頁「加入書籤」或「加到手機主畫面」！所有連結皆已鎖定為【翰林 6 上社會】專屬對應版本，不怕點錯年級或版本。
+      </div>
+    </section>
+
+    <!-- 區塊一：看影片＋打底 -->
+    <div class="section-title">
+      <span class="section-num">1</span>
+      <span>先聽故事、看總複習，把整學期觀念串起來</span>
+    </div>
+    <div class="grid">
+      <article class="card highlight">
+        <div>
+          <div class="badges">
+            <span class="badge badge-ver">📌 翰林 6 上社會 專屬</span>
+            <span class="badge badge-new">🆕 新上架・搶先看</span>
+          </div>
+          <h3>🎬 期末考總複習影片（不公開搶先版）</h3>
+          <p>一次串起整個期末考範圍的核心脈絡與高頻考點！目前為不公開狀態，優先給陪跑戰友搶先看（之後才會公開上架於 YouTube）。</p>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="https://youtu.be/Q4IJSGlCRdY" target="_blank" rel="noopener noreferrer">▶ 觀看 翰林 6 上社會 期末總複習影片</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="badges">
+            <span class="badge badge-ver">📌 翰林 6 上社會 專屬</span>
+            <span class="badge badge-free">五步破關＋手帳</span>
+          </div>
+          <h3>📖 專屬陪跑網頁 ＆ 互動複習手帳</h3>
+          <p>每課完整 5 步驟：故事影片 ➔ 30 題基礎測驗（24 題門檻）➔ 重點彙整影片 ➔ 100 題抽 50 題重點測驗 ➔ 互動複習手帳。</p>
+          <ul class="bullet-list">
+            <li>手帳含全課心智圖、易錯陷阱等 10 大模組</li>
+            <li>支援大字閱讀，按「列印教材」自動保留挖空空格</li>
+          </ul>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="https://reurl.cc/XxOvY7" target="_blank" rel="noopener noreferrer">🌐 進入 翰林 6 上社會 專屬陪跑網頁</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- 區塊二：Wayground 與攻略基地線上刷題 -->
+    <div class="section-title">
+      <span class="section-num">2</span>
+      <span>線上精準刷題＋弱點診斷（把「以為懂了」抓出來）</span>
+    </div>
+    <div class="grid">
+      <article class="card highlight">
+        <div>
+          <div class="badges">
+            <span class="badge badge-ver">📌 已核對：翰林 6 上社會</span>
+            <span class="badge badge-new">🆕 戰友搶先練</span>
+          </div>
+          <h3>⚡ Wayground 期末考線上測驗（共 300 題）</h3>
+          <p>專為【翰林 6 上社會】獨立配對，點進去填上孩子名字就能立刻闖關（考前最後一週將公開回饋給一般學生，戰友現在搶先練！）。</p>
+          <div class="code-row">
+            <span>基礎 100 題（是非20＋單選80）<br>代碼：<span class="code-val">56222299</span></span>
+            <button class="copy-btn" onclick="copyCode('56222299', this)">複製代碼</button>
+          </div>
+          <div class="code-row">
+            <span>進階素養 200 題（全單選 45 秒）<br>代碼：<span class="code-val">02011739</span></span>
+            <button class="copy-btn" onclick="copyCode('02011739', this)">複製代碼</button>
+          </div>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="https://wayground.com/join?gc=56222299" target="_blank" rel="noopener noreferrer">🎯 開始【基礎 100 題】測驗</a>
+          <a class="btn btn-secondary" href="https://wayground.com/join?gc=02011739" target="_blank" rel="noopener noreferrer">🔥 挑戰【進階素養 200 題】測驗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="badges">
+            <span class="badge badge-ver">白名單已開通</span>
+            <span class="badge badge-free">無廣告・護眼紙本回填</span>
+          </div>
+          <h3>🏰 六號叔叔｜社會科攻略基地</h3>
+          <p>使用當初填單的 Gmail 登入（一帳多版不混算），完整涵蓋章節分級題庫與期末模擬試題。</p>
+          <ul class="bullet-list">
+            <li><strong>紙本列印＋10 碼回填</strong>：印出 A4 考卷用筆寫，回填照樣批改記錯題</li>
+            <li><strong>隔日答穩＋不太確定按鈕</strong>：破解短期記憶假象</li>
+            <li><strong>家長我的報告</strong>：1 分鐘看弱點知識點（附課本頁碼）與迷思摘要</li>
+          </ul>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="https://uncle-six.web.app" target="_blank" rel="noopener noreferrer">🏰 登入社會科攻略基地</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- 區塊三：家長快篩與年代方位 -->
+    <div class="section-title">
+      <span class="section-num">3</span>
+      <span>爸媽 3 分鐘快篩 ＆ 破解兩大考前大魔王</span>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <div class="badges">
+            <span class="badge badge-ver">📌 翰林 6 上社會 全 5 課</span>
+            <span class="badge badge-free">爸媽神隊友</span>
+          </div>
+          <h3>🚦 家長精熟度快篩（紅黃綠燈排雷）</h3>
+          <p>沒時間看課本也沒關係！照唸 5 題、聽關鍵字點「🟢綠／🟡黃／🔴紅燈」，系統自動出小抄幫你排雷。考前 3 天只問紅黃燈只要 3 分鐘！</p>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="https://rfvfgh119.github.io/uncle6-check-k7m9x2/hanlin-6a/" target="_blank" rel="noopener noreferrer">🚦 開啟 翰林 6 上社會 快篩總目錄</a>
+          <a class="btn btn-secondary" href="https://rfvfgh119.github.io/uncle6-check-k7m9x2/guide.html" target="_blank" rel="noopener noreferrer">📘 先看 3 步驟圖解使用說明（10 秒懂）</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="badges">
+            <span class="badge badge-ver">📌 6 上 適用（可切翰林）</span>
+            <span class="badge badge-free">10 分鐘出診斷</span>
+          </div>
+          <h3>🧭 年代與方位・15 題防呆闖關測驗</h3>
+          <p>專抓期末考最常「有讀卻寫錯」的跨課年代先後順序與地形空間方位！</p>
+          <ul class="bullet-list">
+            <li>進入後可於左上角一鍵切換只做<strong>【翰林版】</strong>適用題目</li>
+            <li>交卷直接列出該補的圖卡名稱，支援「只重練錯題」</li>
+          </ul>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="https://rfvfgh119.github.io/115up/%E7%A4%BE%E6%9C%836%E4%B8%8A%E6%9C%9F%E6%9C%AB_%E5%B9%B4%E4%BB%A3%E8%88%87%E6%96%B9%E4%BD%8D%E9%81%BF%E5%9D%91%E9%97%96%E9%97%9C%E6%B8%AC%E9%A9%97.html" target="_blank" rel="noopener noreferrer">🧭 開始 6 上 年代與方位闖關測驗</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- 區塊四：Google 雲端硬碟大寶庫 ＋ 考前一週壓軸預告 -->
+    <div class="section-title">
+      <span class="section-num">4</span>
+      <span>Google 雲端硬碟大寶庫（漫畫・速記圖卡・5 份實體考卷）</span>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <div class="badges">
+            <span class="badge badge-ver">📌 翰林 6 上社會 專屬資料夾</span>
+            <span class="badge badge-free">A4 可直接列印</span>
+          </div>
+          <h3>📁 Google 雲端硬碟全套 PDF 教材</h3>
+          <p>請使用當初填單的 Gmail 登入開啟，裡面一次打包四大王牌紙本教材：</p>
+          <ul class="bullet-list">
+            <li><strong>12 本必考陷阱・冒險漫畫</strong>（依考卷出現頻率排序，優先看自家版本）</li>
+            <li><strong>年代×方位秘密武器</strong>：2 本特輯漫畫＋A4 速記圖卡全套（10 張＋總表）＋15 題紙本檢核卷</li>
+            <li><strong>5 份分級實體測驗考卷</strong>（皆附「詳解與知識落點」）：卷一基礎、卷二進階魔王、卷三三年內新聞時事、卷四一年內最新時事、卷五考前必讀挖空卷</li>
+            <li><strong>各課重點彙整 PDF ＆ 家長精熟度快篩 PDF</strong></li>
+          </ul>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-warm" href="https://drive.google.com/drive/folders/1hsSKGKNo7ClUtznhedZpoSTDxt7Famaj" target="_blank" rel="noopener noreferrer">📁 開啟 翰林 6 上社會 Google 雲端硬碟</a>
+        </div>
+      </article>
+
+      <article class="card coming-soon">
+        <div>
+          <div class="badges">
+            <span class="badge badge-wait">⏳ 最後一塊拼圖・考前一週壓軸</span>
+          </div>
+          <h3>📰 考前一週・最新新聞素養考題</h3>
+          <p>目前陪跑裝備幾乎都已到位，只剩下配合考前最新時事整理的「考前一週新聞素養考題」作為最後壓軸！</p>
+          <ul class="bullet-list">
+            <li>製作完成後會直接放進你的 <strong>Google 雲端硬碟</strong>，並第一時間私訊通知戰友！</li>
+            <li>現在就可以先照下方「考前 3 階段路線」把現有裝備穩穩跑起來囉。</li>
+          </ul>
+        </div>
+        <div style="font-size:0.9rem;font-weight:800;color:#92400E;background:var(--warm-soft);padding:10px 12px;border-radius:10px;">
+          💡 敬請期待！完成後將自動歸檔至同一個雲端硬碟，不用重新申請權限。
+        </div>
+      </article>
+    </div>
+
+    <!-- 區塊五：考前不焦慮使用地圖 -->
+    <div class="section-title">
+      <span class="section-num">5</span>
+      <span>考前最後衝刺「不崩潰 3 階段路線」</span>
+    </div>
+    <div class="roadmap">
+      <div class="step-box">
+        <div class="step-tag">第一階段｜現在 ～ 考前 2 週</div>
+        <h4>平日每天 10～15 分鐘打底</h4>
+        <p>到「專屬陪跑網頁」補還不熟的課次；看完影片用「家長快篩」照唸 5 題鎖記憶；睡前輕鬆翻 1 本「冒險漫畫」；平時上「攻略基地」練 10 題累積錯題本。</p>
+      </div>
+      <div class="step-box step-2">
+        <div class="step-tag">第二階段｜考前 1 ～ 2 週</div>
+        <h4>總複習串聯＋分級實戰</h4>
+        <p>先看「不公開期末總複習影片」拉出全貌 ➔ 玩「年代與方位 15 題」抓盲點 ➔ 練「Wayground 基礎 100／進階 200 題」➔ 從雲端印出「5 份分級實體考卷」練手感。</p>
+      </div>
+      <div class="step-box step-3">
+        <div class="step-tag">第三階段｜考前最後 3 天</div>
+        <h4>只補紅黃燈＋清錯題本</h4>
+        <p>不用再重頭背整本課本！到攻略基地把錯題本清零，爸媽用「家長快篩」只複習紅黃燈（花 3 分鐘排雷），最後補練壓軸新聞素養題，輕鬆上考場！</p>
+      </div>
+    </div>
+
+    <!-- 區塊六：使用提醒 -->
+    <div class="section-title">
+      <span class="section-num">6</span>
+      <span>防卡關小叮嚀</span>
+    </div>
+    <section class="tips">
+      <ul>
+        <li><strong>Gmail 帳號一致提醒</strong>：登入「社會科攻略基地」與開啟「Google 雲端硬碟」時，請務必使用<strong>當初填單的 Gmail 帳號</strong>（攻略基地首次登入請勾選隱私說明與家長確認）；若仍無法開啟，隨時私訊叔叔處理！</li>
+        <li><strong>紙本回填 10 碼代碼</strong>：從攻略基地印出的 A4 考卷附有 10 碼試卷代碼（有效期 14 天），孩子寫完記得點選「紙本回填」輸入代碼，錯題就會自動歸檔。</li>
+        <li><strong>優先顧好自家版本</strong>：雲端裡的 12 本漫畫與年代方位圖卡皆標有「康軒／南一／翰林」適用範圍，時間有限時先看「三版共用」與「翰林版」CP 值最高。</li>
+        <li><strong>專屬資源小約定</strong>：本頁專屬入口與目前「不公開」的總複習影片為付費陪跑戰友搶先使用，請勿公開轉傳連結（影片與線上測驗之後皆會依排程回饋給一般學生喔）。</li>
+        <li><strong>名詞核對原則</strong>：漫畫與口訣是幫助孩子理解與秒殺判斷，若要確認學校考卷標準專有名詞寫法，請以學校課本與陪跑系統重點文字為主。</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p><strong>深呼吸，別焦慮！東西很齊全，但不用一天塞爆孩子，挑最需要的先開始就對了 💯</strong></p>
+      <p>本教材由六號叔叔自行整理，與各教科書出版社沒有合作關係。｜操作上有任何問題，隨時私訊六號叔叔！</p>
+    </footer>
+  </main>
+
+  <script>
+    function setFont(cls, btn) {
+      document.body.classList.remove('font-lg', 'font-xl');
+      if (cls) document.body.classList.add(cls);
+      document.querySelectorAll('.font-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+    function copyCode(code, btn) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => {
+          const orig = btn.textContent;
+          btn.textContent = '已複製 ✓';
+          setTimeout(() => btn.textContent = orig, 1600);
+        });
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = code;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        const orig = btn.textContent;
+        btn.textContent = '已複製 ✓';
+        setTimeout(() => btn.textContent = orig, 1600);
+      }
+    }
+  </script>
+</body>
+</html>
